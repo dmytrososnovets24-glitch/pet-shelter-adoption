@@ -1,16 +1,10 @@
 # AI log
 
-One short entry per lab — a few honest lines are enough.
-If you did not use AI in a lab, write one line instead: "Lab 2 — AI not used."
-Never give an AI tool passwords, keys or other people's personal data.
-
-## Lab 1 — TODO: date
+## Lab 1 — 14.12.2026
 
 | | |
 |---|---|
-| **Tool** | _TODO: e.g. Claude, ChatGPT, Gemini, Copilot_ |
-| **What I asked** | _TODO: which files you gave it, and the prompt or a summary of it. Your own version was committed first._ |
-| **What I accepted** | _TODO: which findings, and how you checked them — e.g. against the checklist of the lab, or by rendering the diagram again_ |
-| **What I rejected, and why** | _TODO: at least one thing — an answer of an AI is a suggestion, not a fact_ |
-
-<!-- Copy the block above for Lab 2, Lab 3, Lab 4 and Lab 5. -->
+| **Tool** | Claude |
+| **What I asked** | I gave it my first version of the system description, the business rules, `use-case-diagram.puml` and the specification of UC2 Apply for Adoption, and asked it to check them against the checklist of Lab 1 and the four classic mistakes. |
+| **What I accepted** | Split extension 4 into three separate ones (4a wrong data, 4b active request, 4c pet adopted) and added 6a for the E-mail Service. Added the "Words used above" section, because "active request" and "adopted pet" could be read in two ways. I rendered the diagram again on the PlantUML server and compared it with the code. |
+| **What I rejected, and why** | It suggested a use case "Log in" for both actors. I rejected it: nobody comes to the shelter's system just to log in, so it is the precondition of UC2. It also suggested "Edit Pet" and "Delete Pet" — that is a CRUD list; "Publish Pet" is the real goal of the manager. |
