@@ -26,6 +26,20 @@ while other people are told that it is "already taken".
 
 How AI was used: [docs/ai-log.md](docs/ai-log.md).
 
+## Run the code
+
+Python 3.10 or newer; nothing else to install.
+
+```bash
+python src/api.py
+```
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+Example requests: [docs/5-build](docs/5-build/README.md#how-to-run-it).
+
 ## Business rules
 
 | # | Rule |

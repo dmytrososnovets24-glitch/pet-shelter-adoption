@@ -54,7 +54,7 @@ How it follows the use case ([UC2](../1-requirements/README.md#use-case-specific
 | step 4 and extensions 4b, 4c: the adopter and the pet are checked | the read of the active and the *Completed* requests; the first two branches of the inner `alt`: 409 Conflict |
 | step 5: store the request | `insert the request (Submitted) and the notification` — in one transaction |
 | step 6: notify the manager | `send e-mail`, then `update the notification (sent at)` |
-| extension 6a: the E-mail Service does not answer | the second branch of the last `alt`: the notification stays unsent, `attempts + 1`; it is sent again later, before the next request is handled |
+| extension 6a: the E-mail Service does not answer | the second branch of the last `alt`: the notification stays unsent, `attempts + 1`; it is sent again before the API handles its next request, at most 5 attempts in all (found in [Lab 5](../5-build/README.md#code-against-the-models), row 5) |
 | step 7: show the request | 201 Created, `shows the request and its status` |
 
 **Web App**, **API** and **Database** are the containers of the [C4 model](../4-architecture/README.md); **Adopter** is
