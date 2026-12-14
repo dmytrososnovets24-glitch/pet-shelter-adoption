@@ -2,21 +2,26 @@
 left to right direction
 skinparam packageStyle rectangle
 
-actor "Role One" as R1
-actor "Role Two" as R2
+actor Adopter
+actor "Shelter\nManager" as Manager
 
-rectangle "Name of Your System" {
-  usecase "Do Something" as UC1
-  usecase "Do Something Else" as UC2
-  usecase "Do a Third Thing" as UC3
-  usecase "Do a Fourth Thing" as UC4
+rectangle "ShelterAdopt" {
+  usecase "Browse Pets" as UC1
+  usecase "Apply for Adoption" as UC2
+  usecase "Withdraw Request" as UC3
+  usecase "Publish Pet" as UC4
+  usecase "Review Request" as UC5
+  usecase "Hand Over Pet" as UC6
 }
 
-actor "External\nSystem" as Ext <<system>>
+actor "E-mail\nService" as Mail <<system>>
 
-R1 -- UC1
-R1 -- UC2
-R2 -- UC3
-R2 -- UC4
-UC2 -- Ext
+Adopter -- UC1
+Adopter -- UC2
+Adopter -- UC3
+Manager -- UC4
+Manager -- UC5
+Manager -- UC6
+UC2 -- Mail
+UC5 -- Mail
 @enduml
