@@ -32,3 +32,7 @@ How AI was used: [docs/ai-log.md](docs/ai-log.md).
 |---|---|
 | BR-1 | A pet has at most one adoption request that is *Approved* or *Completed*. Once a request is *Completed*, the pet is adopted and nobody can apply for it any more. |
 | BR-2 | An adopter has at most one *active* adoption request — one that is *Submitted* or *Approved*. |
+| BR-3 | An approved request must be completed — the pet handed over — within 7 days after the approval. Otherwise it expires, and the pet can be approved for another adopter. An expired request cannot be completed; the adopter applies again. |
+| BR-4 | The manager can reject a request while it is *Submitted* or *Approved* (for example, when the home visit fails). The adopter is told the reason by e-mail. |
+| BR-5 | When a pet is handed over, the other *Submitted* requests for this pet are rejected automatically, with the note "the pet has been adopted". |
+| BR-6 | An adopter can withdraw their request while it is *Submitted* or *Approved*. |
