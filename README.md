@@ -8,7 +8,7 @@ while other people are told that it is "already taken".
 
 | | |
 |---|---|
-| **Author** | Sosnovets Dmytro |
+| **Author** | Sosnovets Dmytro, IPZ-33 |
 | **Roles** | Adopter, Shelter Manager |
 | **Main use case** | UC2 Apply for Adoption |
 | **Entity with a life cycle** | AdoptionRequest: Submitted → Approved → Completed; also Rejected, Withdrawn or Expired |
