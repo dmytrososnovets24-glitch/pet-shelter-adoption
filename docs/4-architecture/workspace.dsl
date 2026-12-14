@@ -1,30 +1,32 @@
-workspace "Name of Your System" "One sentence: what the system is for." {
+workspace "ShelterAdopt" "Adoption of cats and dogs from one city animal shelter." {
 
     model {
-        roleOne = person "Role One" "What this person wants from the system"
-        roleTwo = person "Role Two" "What this person wants from the system"
+        adopter = person "Adopter" "Looks for a pet and sends an adoption request"
+        manager = person "Shelter Manager" "Publishes pets, decides on requests and hands pets over"
 
-        yourSystem = softwareSystem "Name of Your System" "What the system does, in one sentence" {
-            webApp = container "Web App" "What the users see and do here" "HTML, JavaScript" "Browser"
-            api = container "API" "The business rules of the system" "Python"
-            database = container "Database" "What the system remembers" "SQLite" "Database"
+        shelterAdopt = softwareSystem "ShelterAdopt" "Pets, adoption requests and their notifications for one shelter" {
+            webApp = container "Web App" "Pages for adopters and for the shelter manager" "HTML, JavaScript" "Browser"
+            api = container "API" "Business rules and the life cycle of an adoption request" "Python"
+            database = container "Database" "Adopters, pets, adoption requests, notifications" "SQLite" "Database"
         }
 
-        externalSystem = softwareSystem "External System" "What it does for your system" "External"
+        emailService = softwareSystem "E-mail Service" "Delivers e-mails to adopters and to the shelter manager" "External"
 
-        roleOne -> webApp "Does something with"
-        roleTwo -> webApp "Does something else with"
-        webApp -> api "Calls" "JSON/HTTP"
-        api -> database "Reads and writes" "SQL"
-        api -> externalSystem "Sends something through" "HTTPS"
+        adopter -> webApp "Browses pets and sends adoption requests with"
+        manager -> webApp "Publishes pets and decides on requests with"
+        webApp -> api "Sends requests and decisions to, and reads pets from" "JSON/HTTP"
+        api -> database "Reads and writes adoption requests and notifications in" "SQL"
+        api -> emailService "Sends notification e-mails through" "SMTP"
+        emailService -> adopter "Delivers decisions on their requests to"
+        emailService -> manager "Delivers new adoption requests to"
     }
 
     views {
-        systemContext yourSystem "context" {
+        systemContext shelterAdopt "context" {
             include *
             autolayout tb
         }
-        container yourSystem "containers" {
+        container shelterAdopt "containers" {
             include *
             autolayout tb
         }
